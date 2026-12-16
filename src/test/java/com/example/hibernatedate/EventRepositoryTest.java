@@ -20,11 +20,9 @@ class EventRepositoryTest {
 
     @Test
     void shouldLoadEventWithDateFromDatabase() {
-        long millis = System.currentTimeMillis();
-        Date expectedDate = new Date(millis);
+        Date expectedDate = new Date();
 
-        var event = new Event(expectedDate);
-        Event saved = repository.saveAndFlush(event);
+        Event saved = repository.saveAndFlush(new Event(expectedDate));
         Long id = assertThat(saved.getId()).isNotNull().actual();
 
         // вызываем принудительный загрузку из БД, а не из наличия
