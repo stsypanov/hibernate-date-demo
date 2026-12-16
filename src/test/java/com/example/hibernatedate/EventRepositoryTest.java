@@ -23,18 +23,19 @@ class EventRepositoryTest {
         long millis = System.currentTimeMillis();
         Date expectedDate = new Date(millis);
 
-        Event saved = repository.saveAndFlush(new Event("Test event", expectedDate));
+        var event = new Event(expectedDate);
+        Event saved = repository.saveAndFlush(event);
         Long id = assertThat(saved.getId()).isNotNull().actual();
 
-        // вызываем принудительный загрузку из H2, а не из наличия
+        // вызываем принудительный загрузку из БД, а не из наличия
         entityManager.clear();
 
         Event loaded = repository.findById(id).orElseThrow();
 
-        System.out.printf("Сравнение дат через laoded.getCreatedAt().equals(expectedDate): %b%n", loaded.getCreatedAt().equals(expectedDate));
-        System.out.printf("Сравнение дат через expectedDate.equals(laoded.getCreatedAt()): %b%n", expectedDate.equals(loaded.getCreatedAt()));
+        System.out.printf("Сравнение дат через loaded.getCreatedAt().equals(expectedDate): %b%n", loaded.getEventTime().equals(expectedDate));
+        System.out.printf("Сравнение дат через expectedDate.equals(loaded.getCreatedAt()): %b%n", expectedDate.equals(loaded.getEventTime()));
 
         assertThat(loaded).isNotSameAs(saved);
-        assertThat(loaded.getCreatedAt()).isEqualTo(expectedDate);
+        assertThat(loaded.getEventTime()).isEqualTo(expectedDate);
     }
 }

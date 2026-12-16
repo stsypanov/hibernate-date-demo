@@ -6,11 +6,11 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
-import jakarta.persistence.Temporal;
-import jakarta.persistence.TemporalType;
+import lombok.Getter;
 
 import java.util.Date;
 
+@Getter
 @Entity
 @Table(name = "events")
 public class Event {
@@ -19,30 +19,14 @@ public class Event {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false)
-    private String name;
-
-    @Temporal(TemporalType.TIMESTAMP)
-    @Column(name = "created_at", nullable = false)
-    private Date createdAt;
+    @Column
+    private Date eventTime;
 
     protected Event() {
     }
 
-    public Event(String name, Date createdAt) {
-        this.name = name;
-        this.createdAt = createdAt;
+    public Event(Date eventTime) {
+        this.eventTime = eventTime;
     }
 
-    public Long getId() {
-        return id;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public Date getCreatedAt() {
-        return createdAt;
-    }
 }

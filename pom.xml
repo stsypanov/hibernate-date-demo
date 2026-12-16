@@ -15,8 +15,6 @@
     <name>hibernate-date-demo</name>
     <properties>
         <java.version>21</java.version>
-        <hibernate.version>7.4.18.Final</hibernate.version>
-        <h2.version>2.5.252</h2.version>
     </properties>
     <dependencies>
         <dependency>
@@ -32,6 +30,11 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-data-jpa-test</artifactId>
             <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <scope>provided</scope>
         </dependency>
     </dependencies>
     <build>
