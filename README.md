@@ -1,6 +1,6 @@
 # Hibernate Date Demo
 
-Пример опасного использования `java.util.Date` для описания полей Hiberтate-сущностей.
+Пример опасного использования `java.util.Date` для описания полей в сущностях Hibernate для статьи на Хабре.
 
 ## Запуск
 
@@ -8,4 +8,5 @@
 
 ## EventRepositoryTest
 
-Запустите `EventRepositoryTest` и он упадёт на сравнении дат.
+Запустите `EventRepositoryTest` и он упадёт на сравнении дат. Их перестановка решает проблему.
+См. https://habr.com/ru/articles/1119966/
